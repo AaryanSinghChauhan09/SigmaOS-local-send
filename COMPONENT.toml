@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-local-send"
+version = "0.1.0"
+category = "tools"
+description = "LocalSend file transfer management for SigmaOS"

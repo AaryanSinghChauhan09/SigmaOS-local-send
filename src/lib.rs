@@ -93,4 +93,56 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(LocalSendError::InvalidFile(_))));
     }
+
+    #[test]
+    fn test_transfer_full_lifecycle_aaa() {
+        // Arrange
+        let mut t = FileTransfer::new("tx", "f.bin", 100, "dev").unwrap();
+        // Act & Assert
+        assert_eq!(t.status, TransferStatus::Pending);
+        t.start();
+        assert_eq!(t.status, TransferStatus::InProgress);
+        t.complete();
+        assert_eq!(t.status, TransferStatus::Completed);
+    }
+
+    #[test]
+    fn test_completed_transfers_filter_aaa() {
+        // Arrange
+        let mut mgr = LocalSendManager::new();
+        mgr.add_device(LocalDevice::new("d1", "Phone", "10.0.0.1", DeviceType::Mobile));
+        let mut done = FileTransfer::new("t1", "a", 1, "d1").unwrap();
+        done.complete();
+        mgr.transfers.push(done);
+        mgr.start_transfer(FileTransfer::new("t2", "b", 2, "d1").unwrap()).unwrap();
+        // Act / Assert
+        assert_eq!(mgr.completed_transfers().len(), 1);
+    }
+
+    #[test]
+    fn test_device_type_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(DeviceType::Desktop, DeviceType::Desktop);
+        assert_ne!(DeviceType::Mobile, DeviceType::Server);
+        assert_ne!(DeviceType::Laptop, DeviceType::Desktop);
+    }
+
+    #[test]
+    fn test_transfer_status_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(TransferStatus::Pending, TransferStatus::Pending);
+        assert_eq!(TransferStatus::Failed, TransferStatus::Failed);
+        assert_ne!(TransferStatus::Completed, TransferStatus::Pending);
+    }
+
+    #[test]
+    fn test_device_fields_preserved_aaa() {
+        // Arrange / Act
+        let d = LocalDevice::new("id1", "Laptop", "192.168.1.5", DeviceType::Laptop);
+        // Assert
+        assert_eq!(d.ip, "192.168.1.5");
+        assert_eq!(d.name, "Laptop");
+        assert_eq!(d.device_type, DeviceType::Laptop);
+    }
+
 }

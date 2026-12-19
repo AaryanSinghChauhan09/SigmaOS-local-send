@@ -1,6 +1,6 @@
 ---
 name: sigmaos-local-send-maintenance
-description: Maintain SigmaOS-local-send (system): LocalSend file transfer management for SigmaOS
+description: "Maintain SigmaOS-local-send (system): LocalSend file transfer management for SigmaOS"
 ---
 
 # SigmaOS-local-send Maintenance & Parity Skill

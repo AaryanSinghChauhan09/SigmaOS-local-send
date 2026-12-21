@@ -4,7 +4,7 @@ LocalSend file transfer management for SigmaOS
 
 ## Overview
 
-`SigmaOS-local-send` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-local-send` — LocalSend file transfer management for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

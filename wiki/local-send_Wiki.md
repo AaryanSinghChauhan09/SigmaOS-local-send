@@ -6,7 +6,7 @@ LocalSend file transfer management for SigmaOS
 
 SigmaOS-local-send is a SigmaOS component. **Category:** tools
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-local-send`
 
 **Depends on:** (none)
 
